@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Boletim Escolar | Sistema Acadêmico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9f0fc 0%, #d9e2ef 100%);
+            font-family: 'Segoe UI', 'Poppins', 'Roboto', system-ui, -apple-system, 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        /* container principal com efeito vidro */
+        .boletim-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            backdrop-filter: blur(0px);
+            transition: all 0.2s ease;
+        }
+
+        /* cabeçalho com identidade escolar */
+        .header-escolar {
+            background: #0b2b3b;
+            background-image: linear-gradient(135deg, #0f3b4f 0%, #08212e 100%);
+            padding: 1.8rem 2rem;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-area h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-area h1 span {
+            background: #ffb347;
+            background: linear-gradient(120deg, #ffb347, #ff8c1a);
+            padding: 0.2rem 0.8rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0b2b3b;
+            margin-left: 12px;
+        }
+
+        .logo-area p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .ano-letivo {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* info do aluno - cartão moderno */
+        .info-aluno {
+            background: #fefcf5;
+            padding: 1.3rem 2rem;
+            border-bottom: 1px solid #e9e5dc;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .aluno-detalhes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            row-gap: 0.8rem;
+        }
+
+        .aluno-detalhes div {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            font-size: 1rem;
+            background: #f5f2ea;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+        }
+
+        .aluno-detalhes div strong {
+            font-weight: 700;
+            color: #1f4e6e;
+        }
+
+        .print-btn {
+            background: #1f5e7e;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .print-btn:hover {
+            background: #0e405a;
+            transform: scale(0.97);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* tabela responsiva */
+        .tabela-wrapper {
+            overflow-x: auto;
+            padding: 0 1rem 1rem 1rem;
+        }
+
+        .boletim-tabela {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+            font-size: 0.9rem;
+        }
+
+        .boletim-tabela thead tr {
+            background: #2c5a74;
+            color: white;
+        }
+
+        .boletim-tabela th {
+            padding: 1rem 0.8rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            border-bottom: 2px solid #1f4e6a;
+        }
+
+        .boletim-tabela td {
+            padding: 1rem 0.6rem;
+            text-align: center;
+            border-bottom: 1px solid #eef2f5;
+            font-weight: 500;
+            background-color: #ffffff;
+        }
+
+        .boletim-tabela tr:hover td {
+            background-color: #f8fbfe;
+            transition: 0.1s;
+        }
+
+        .disciplina-nome {
+            font-weight: 700;
+            text-align: left;
+            background-color: #fafafc;
+            border-right: 1px solid #eef2f5;
+            color: #1c3e52;
+        }
+
+        .nota-cell {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            background-color: #fefefe;
+        }
+
+        .media-final {
+            background-color: #f0f6fa;
+            font-weight: 800;
+            color: #005c8a;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 0.3px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .aprovado {
+            background: #c8f0e1;
+            color: #006644;
+            border-left: 3px solid #00a86b;
+        }
+
+        .recuperacao {
+            background: #fff0db;
+            color: #b45f06;
+            border-left: 3px solid #f3b33d;
+        }
+
+        .reprovado {
+            background: #ffe6e5;
+            color: #b31b1b;
+            border-left: 3px solid #e5484d;
+        }
+
+        .faltas-cell {
+            font-weight: 600;
+            color: #856404;
+        }
+
+        /* resumo desempenho */
+        .resumo-card {
+            background: #f3f7fb;
+            margin: 0.5rem 2rem 2rem 2rem;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid #e4e9f0;
+        }
+
+        .status-circles {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .legenda-cor {
+            width: 14px;
+            height: 14px;
+            border-radius: 20px;
+        }
+
+        .legenda-verde { background: #00a86b; }
+        .legenda-laranja { background: #f3b33d; }
+        .legenda-vermelha { background: #e5484d; }
+
+        .media-geral {
+            background: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .footer-boletim {
+            background: #eef3f8;
+            padding: 1.2rem 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #4a6275;
+            border-top: 1px solid #e0e7ed;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* responsividade */
+        @media (max-width: 780px) {
+            body {
+                padding: 1rem;
+            }
+            .boletim-tabela th, .boletim-tabela td {
+                padding: 0.7rem 0.4rem;
+                font-size: 0.75rem;
+            }
+            .badge {
+                padding: 0.2rem 0.6rem;
+                font-size: 0.65rem;
+            }
+            .info-aluno {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .aluno-detalhes div {
+                font-size: 0.85rem;
+            }
+            .resumo-card {
+                flex-direction: column;
+                align-items: flex-start;
+                margin: 0.5rem 1rem 1.5rem 1rem;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .boletim-container {
+                box-shadow: none;
+                margin: 0;
+                border-radius: 0;
+            }
+            .print-btn, .ano-letivo .print-only-hide {
+                display: none !important;
+            }
+            .header-escolar {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                background: #0f3b4f;
+            }
+            .badge {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .resumo-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="boletim-container">
+    <div class="header-escolar">
+        <div class="logo-area">
+            <h1>📘 Colégio Lumina <span>+ Excelência</span></h1>
+            <p>Ensino Fundamental e Médio | Educação que transforma</p>
+        </div>
+        <div class="ano-letivo">
+            📅 Ano Letivo 2025 • 2º Semestre
+        </div>
+    </div>
+
+    <div class="info-aluno">
+        <div class="aluno-detalhes">
+            <div><strong>👩‍🎓 Aluno(a):</strong> Ana Clara Souza</div>
+            <div><strong>🔢 Matrícula:</strong> 2025-0456</div>
+            <div><strong>📚 Turma:</strong> 9º Ano B</div>
+            <div><strong>⏰ Turno:</strong> Manhã</div>
+            <div><strong>🏫 Unidade:</strong> Centro</div>
+        </div>
+        <button class="print-btn" id="imprimirBoletim"> 🖨️ Imprimir Boletim</button>
+    </div>
+
+    <div class="tabela-wrapper">
+        <table class="boletim-tabela">
+            <thead>
+                <tr>
+                    <th>Disciplina</th>
+                    <th>1º Bim</th>
+                    <th>2º Bim</th>
+                    <th>3º Bim</th>
+                    <th>4º Bim</th>
+                    <th>Média Final</th>
+                    <th>Faltas</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- MATEMÁTICA - Aprovado -->
+                <tr>
+                    <td class="disciplina-nome">📐 Matemática</td>
+                    <td class="nota-cell">8,5</td>
+                    <td class="nota-cell">7,0</td>
+                    <td class="nota-cell">9,0</td>
+                    <td class="nota-cell">8,5</td>
+                    <td class="media-final">8,3</td>
+                    <td class="faltas-cell">2</td>
+                    <td><span class="badge aprovado">✅ Aprovado</span></td>
+                </tr>
+                <!-- PORTUGUÊS - Aprovado -->
+                <tr>
+                    <td class="disciplina-nome">📖 Língua Portuguesa</td>
+                    <td class="nota-cell">6,0</td>
+                    <td class="nota-cell">5,5</td>
+                    <td class="nota-cell">7,0</td>
+                    <td class="nota-cell">6,5</td>
+                    <td class="media-final">6,3</td>
+                    <td class="faltas-cell">3</td>
+                    <td><span class="badge aprovado">✅ Aprovado</span></td>
+                </tr>
+                <!-- CIÊNCIAS - Recuperação -->
+                <tr>
+                    <td class="disciplina-nome">🔬 Ciências</td>
+                    <td class="nota-cell">5,0</td>
+                    <td class="nota-cell">4,5</td>
+                    <td class="nota-cell">6,0</td>
+                    <td class="nota-cell">5,5</td>
+                    <td class="media-final">5,3</td>
+                    <td class="faltas-cell">5</td>
+                    <td><span class="badge recuperacao">📘 Recuperação</span></td>
+                </tr>
+                <!-- HISTÓRIA - Aprovado -->
+                <tr>
+                    <td class="disciplina-nome">🏛️ História</td>
+                    <td class="nota-cell">7,0</td>
+                    <td class="nota-cell">8,0</td>
+                    <td class="nota-cell">6,5</td>
+                    <td class="nota-cell">7,5</td>
+                    <td class="media-final">7,3</td>
+                    <td class="faltas-cell">1</td>
+                    <td><span class="badge aprovado">✅ Aprovado</span></td>
+                </tr>
+                <!-- GEOGRAFIA - Reprovado (média abaixo de 4.0) -->
+                <tr>
+                    <td class="disciplina-nome">🌍 Geografia</td>
+                    <td class="nota-cell">2,5</td>
+                    <td class="nota-cell">3,0</td>
+                    <td class="nota-cell">4,0</td>
+                    <td class="nota-cell">4,0</td>
+                    <td class="media-final">3,4</td>
+                    <td class="faltas-cell">8</td>
+                    <td><span class="badge reprovado">❌ Reprovado</span></td>
+                </tr>
+                <!-- INGLÊS - Componente extra: Aprovado -->
+                <tr>
+                    <td class="disciplina-nome">🇬🇧 Inglês</td>
+                    <td class="nota-cell">7,5</td>
+                    <td class="nota-cell">8,0</td>
+                    <td class="nota-cell">8,5</td>
+                    <td class="nota-cell">9,0</td>
+                    <td class="media-final">8,3</td>
+                    <td class="faltas-cell">0</td>
+                    <td><span class="badge aprovado">✅ Aprovado</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- resumo e indicadores -->
+    <div class="resumo-card">
+        <div class="status-circles">
+            <div class="status-item"><span class="legenda-cor legenda-verde"></span> Aprovado (Média ≥ 6,0)</div>
+            <div class="status-item"><span class="legenda-cor legenda-laranja"></span> Recuperação (Média 4,0 - 5,9)</div>
+            <div class="status-item"><span class="legenda-cor legenda-vermelha"></span> Reprovado (Média < 4,0)</div>
+        </div>
+        <div class="media-geral" id="mediaGeralDisplay">
+            📊 Média Geral: calculando...
+        </div>
+    </div>
+
+    <div class="footer-boletim">
+        <div>📢 Boletim oficial - Sistema de Avaliação Contínua | Resultados finais do ano letivo 2025</div>
+        <div id="dataEmissao">📅 Emitido em: --/--/----</div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // 1. Preencher data atual formatada
+        const hoje = new Date();
+        const dia = String(hoje.getDate()).padStart(2, '0');
+        const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+        const ano = hoje.getFullYear();
+        const dataFormatada = `${dia}/${mes}/${ano}`;
+        const dataSpan = document.getElementById('dataEmissao');
+        if (dataSpan) {
+            dataSpan.innerHTML = `📅 Emitido em: ${dataFormatada}`;
+        }
+
+        // 2. Calcular e exibir média geral do aluno (média simples das médias finais)
+        // Coletar todas as médias finais da tabela (coluna Média Final - índice 5)
+        const tabela = document.querySelector('.boletim-tabela tbody');
+        if (tabela) {
+            const linhas = tabela.querySelectorAll('tr');
+            let somaMedias = 0;
+            let disciplinasValidas = 0;
+            linhas.forEach(linha => {
+                // cada linha tem 8 colunas: disciplina, B1, B2, B3, B4, MédiaFinal, Faltas, Situação
+                const celulas = linha.querySelectorAll('td');
+                if (celulas.length >= 6) {
+                    const mediaText = celulas[5].innerText.trim(); // índice 5 = Média Final
+                    // converte vírgula para ponto, depois para float
+                    let mediaNum = parseFloat(mediaText.replace(',', '.'));
+                    if (!isNaN(mediaNum)) {
+                        somaMedias += mediaNum;
+                        disciplinasValidas++;
+                    }
+                }
+            });
+            if (disciplinasValidas > 0) {
+                let mediaGeral = somaMedias / disciplinasValidas;
+                let mediaFormatada = mediaGeral.toFixed(1).replace('.', ',');
+                let displayDiv = document.getElementById('mediaGeralDisplay');
+                if (displayDiv) {
+                    // texto adicional com conceito final simplificado
+                    let statusGeral = '';
+                    if (mediaGeral >= 6.0) statusGeral = '🎉 Desempenho Geral: Aprovado';
+                    else if (mediaGeral >= 4.0 && mediaGeral < 6.0) statusGeral = '⚠️ Atenção: Recuperação necessária';
+                    else statusGeral = '❌ Reprovado - Reforço obrigatório';
+                    displayDiv.innerHTML = `📊 Média Geral: ${mediaFormatada}  |  ${statusGeral}`;
+                }
+            } else {
+                let displayDiv = document.getElementById('mediaGeralDisplay');
+                if (displayDiv) displayDiv.innerHTML = `📊 Média Geral: --`;
+            }
+        }
+
+        // 3. Função de impressão (print)
+        const btnImprimir = document.getElementById('imprimirBoletim');
+        if (btnImprimir) {
+            btnImprimir.addEventListener('click', () => {
+                window.print();
+            });
+        }
+
+        // pequeno bônus: tooltip nas faltas (efeito sutil apenas demonstrativo)
+        const faltasCells = document.querySelectorAll('.faltas-cell');
+        faltasCells.forEach(cell => {
+            const faltas = parseInt(cell.innerText);
+            if (faltas >= 6) {
+                cell.style.fontWeight = 'bold';
+                cell.style.color = '#c7254e';
+                cell.title = 'Atenção: número elevado de faltas';
+            } else if (faltas >= 3) {
+                cell.title = 'Faltas regulares, manter atenção';
+            } else {
+                cell.title = 'Boa frequência';
+            }
+        });
+    })();
+</script>
+</body>
+</html>
